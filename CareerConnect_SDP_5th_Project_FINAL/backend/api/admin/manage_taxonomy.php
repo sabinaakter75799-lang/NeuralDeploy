@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/../../includes/bootstrap.php';require_role(['admin']);method_is('POST');$d=request_data();$table=(string)($d['table']??'');$action=(string)($d['action']??'');$name=trim((string)($d['name']??''));$id=(int)($d['id']??0);if(!in_array($table,['categories','skills'],true))respond(['status'=>'error','message'=>'Invalid list type.'],422);
+if($action==='add'){if($name==='')respond(['status'=>'error','message'=>'Enter a name.'],422);$s=$conn->prepare("INSERT INTO {$table}(name) VALUES(?)");try{$s->bind_param('s',$name);$s->execute();$label=$table==='categories'?'Category':'Skill';respond(['status'=>'success','message'=>$label.' added.']);}catch(mysqli_sql_exception $e){respond(['status'=>'error','message'=>'This name already exists or is in use.'],409);}}
+if($action==='delete'){if($id<1)respond(['status'=>'error','message'=>'Invalid item.'],422);$s=$conn->prepare("DELETE FROM {$table} WHERE id=?");$s->bind_param('i',$id);try{$s->execute();if(!$s->affected_rows)respond(['status'=>'error','message'=>'Item not found.'],404);respond(['status'=>'success','message'=>'Item deleted.']);}catch(mysqli_sql_exception $e){respond(['status'=>'error','message'=>'Cannot delete this item because it is currently referenced.'],409);}}
+respond(['status'=>'error','message'=>'Unsupported action.'],422);
+?>

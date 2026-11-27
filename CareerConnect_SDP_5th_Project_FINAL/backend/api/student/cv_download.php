@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/../../includes/bootstrap.php';$uid=require_role(['student','job_seeker']);$s=$conn->prepare('SELECT original_name,stored_name FROM user_cvs WHERE user_id=?');$s->bind_param('i',$uid);$s->execute();$cv=$s->get_result()->fetch_assoc();if(!$cv) {http_response_code(404);exit('CV not found');}$p=__DIR__.'/../../../uploads/cv/'.$cv['stored_name'];if(!is_file($p)){http_response_code(404);exit('CV file missing');}header_remove('Content-Type');header('Content-Type: application/octet-stream');header('Content-Disposition: attachment; filename="'.basename($cv['original_name']).'"');header('Content-Length: '.filesize($p));readfile($p);exit;
+?>

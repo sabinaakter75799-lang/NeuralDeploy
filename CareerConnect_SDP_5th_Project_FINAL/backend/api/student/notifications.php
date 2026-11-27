@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/../../includes/bootstrap.php';$uid=require_role(['student','job_seeker']);
+if(($_SERVER['REQUEST_METHOD']??'GET')==='DELETE'){$d=request_data();$id=(int)($d['id']??0);if($id<1)respond(['status'=>'error','message'=>'Invalid notification.'],422);$x=$conn->prepare('DELETE FROM notifications WHERE id=? AND user_id=?');$x->bind_param('ii',$id,$uid);$x->execute();if(!$x->affected_rows)respond(['status'=>'error','message'=>'Notification not found.'],404);respond(['status'=>'success','message'=>'Notification deleted.']);}
+if(($_SERVER['REQUEST_METHOD']??'GET')==='GET'){$s=$conn->prepare('SELECT id,title,message,is_read,created_at FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 100');$s->bind_param('i',$uid);$s->execute();$rs=$s->get_result();$rows=[];while($r=$rs->fetch_assoc())$rows[]=$r;respond(['status'=>'success','notifications'=>$rows]);}
+method_is('POST');$d=request_data();$id=(int)($d['id']??0);if($id<1)respond(['status'=>'error','message'=>'Invalid notification.'],422);$s=$conn->prepare('UPDATE notifications SET is_read=1 WHERE id=? AND user_id=?');$s->bind_param('ii',$id,$uid);$s->execute();respond(['status'=>'success','message'=>'Notification marked as read.']);
+?>

@@ -1,0 +1,48 @@
+CAREERCONNECT — FRONTEND / BACKEND / DATABASE CHANGE GUIDE
+Database name: SDP Project 4 Members
+Original 8 database tables are retained. No extra table is created.
+
+কোন জায়গায় পরিবর্তন করলে Database-এ কী হবে:
+
+1) Frontend/frontend/app.js
+- My Applications: Delete Application button -> backend/api/student/applications.php (DELETE) -> applications table থেকে নিজের application মুছে যায়।
+- Settings: Delete Account -> backend/api/student/delete_account.php -> users row এবং FK অনুযায়ী related rows মুছে যায়।
+- Profile Edit -> backend/api/student/update_profile.php -> users table UPDATE।
+- Apply Job -> backend/api/student/apply.php -> applications INSERT এবং notifications INSERT।
+- Save/Remove Saved Job -> backend/api/student/save_job.php / unsave_job.php -> saved_jobs INSERT/DELETE।
+
+2) Frontend/frontend/extra.js
+- Manage CV page: Upload -> backend/api/student/cv.php POST -> user_cvs INSERT/UPDATE + uploads/cv file save।
+- Delete CV -> একই API DELETE -> user_cvs row এবং actual uploaded file delete।
+- Notifications page: Mark as read -> notifications UPDATE; Delete -> notifications DELETE।
+
+3) Frontend/frontend/portal.js
+- Employer: Post Job -> backend/api/employer/create_job.php -> jobs INSERT।
+- Employer: Edit Job -> backend/api/employer/update_job.php -> jobs UPDATE।
+- Employer: Delete Job -> backend/api/employer/delete_job.php -> jobs DELETE; existing FK cascade applications ও saved_jobs মুছে দেয়।
+- Employer: Update Applicant Status -> backend/api/employer/update_application_status.php -> applications UPDATE।
+- Admin: User role/status edit -> backend/api/admin/update_user.php -> users UPDATE।
+- Admin: Delete User -> backend/api/admin/delete_user.php -> users DELETE; FK cascade related data; CV file removed।
+- Admin: Close Job button -> backend/api/admin/delete_job.php -> jobs.status='closed' (এটি permanent delete নয়)।
+- Admin: Delete Job button -> backend/api/employer/delete_job.php -> jobs row permanent delete + FK cascade।
+- Admin: Add/Delete Categories & Skills -> backend/api/admin/manage_taxonomy.php -> categories / skills INSERT/DELETE।
+
+4) Backend/config/db.php
+- Database name সেট করা আছে: SDP Project 4 Members। XAMPP root password আলাদা হলে এখানে DB_PASS পরিবর্তন করতে হবে।
+
+5) Database/database/sdp_5th_project.sql
+- phpMyAdmin-এ Import করলে SDP Project 4 Members database এবং আগের 8টি table তৈরি হবে: users, categories, skills, jobs, applications, saved_jobs, user_cvs, notifications।
+
+সতর্কতা:
+- HTML ফাইল/JS/CSS ফাইল Windows Explorer থেকে delete করলে database row delete হবে না। Page-এর ভেতরের Delete Action/Button ব্যবহার করতে হবে, যাতে API কল হয়।
+- Job permanent delete করলে ওই Job-এর Applications ও Saved Jobs foreign-key cascade অনুযায়ী delete হবে।
+- User delete করলে তার Applications, Saved Jobs, CV metadata, Notifications cascade হবে। Employer-এর posted Jobs schema অনুযায়ী employer_id NULL হবে।
+- Delete test করার আগে phpMyAdmin থেকে Export করে backup রাখবে।
+- Browser-এ localhost দিয়ে চালাতে হবে; HTML file-এ double-click করে file:// থেকে চালালে PHP API কাজ করবে না।
+
+কীভাবে পরীক্ষা করবে:
+A. Apache + MySQL start করো।
+B. Project folder htdocs-এ রাখো।
+C. phpMyAdmin > Import > database/sdp_5th_project.sql।
+D. http://localhost/CareerConnect_SDP_5th_Project_FINAL/ খোলো।
+E. Login করে Add/Delete actions করো এবং একই সময়ে phpMyAdmin-এর সংশ্লিষ্ট table refresh করে দেখো।

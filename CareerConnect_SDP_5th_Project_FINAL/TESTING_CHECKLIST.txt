@@ -1,0 +1,38 @@
+CAREERCONNECT - TESTING CHECKLIST
+
+Important: PHP syntax and static-file checks are not a substitute for running this project on your own XAMPP/MySQL installation.
+
+1. Extract the ZIP into C:\xampp\htdocs\CareerConnect_SDP_5th_Project_FINAL
+2. Start Apache and MySQL in XAMPP.
+3. Open http://localhost/phpmyadmin and import database/sdp_5th_project.sql.
+4. Open http://localhost/CareerConnect_SDP_5th_Project_FINAL/
+5. Register each student from Register page (one at a time). Registration form creates Student accounts.
+6. Log in with a registered student, browse a job, save it, and apply.
+7. Check Saved Jobs and My Applications; these lists are private to the logged-in student.
+8. Upload a PDF/DOC/DOCX CV up to 5 MB.
+9. Edit profile from My Profile; profile fields are saved to the database.
+10. Log in as employer and post a job; view applicants and update their application status.
+11. Log in as admin to review users, jobs, categories, skills, and reports.
+
+Seeded accounts:
+Admin: admin@sabinasstudyproject.com / Admin@12345
+Employer: employer@sabinasstudyproject.com / Employer@123
+
+Five job listings are seeded. Student accounts, saved jobs, applications, CVs, and notifications are created by using the website; they are not prefilled.
+
+If a page reports a database or permission error, verify the DB name in backend/config/db.php, MySQL is running, and SQL import completed successfully.
+
+
+ADDITIONAL CRUD CHECKS
+[ ] Upload a CV, verify user_cvs row and uploads/cv file.
+[ ] Delete CV from Manage CV, verify both row and stored file are gone.
+[ ] Apply for a job, verify applications row.
+[ ] Delete the application from My Applications, verify applications row is gone.
+[ ] Add/remove a saved job, verify saved_jobs row.
+[ ] Employer edits a job, verify jobs row changes.
+[ ] Employer deletes own job, verify jobs row and its dependent applications/saved_jobs are removed.
+[ ] Admin deletes a user other than own admin account, verify users row and FK-cascaded rows are removed.
+[ ] User deletes own account from Settings, verify related rows are removed and session ends.
+[ ] Add/delete a category and skill from Admin, verify categories/skills rows.
+[ ] Delete a notification, verify notifications row is removed.
+[ ] Confirm all eight original tables still exist.
